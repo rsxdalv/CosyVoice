@@ -6,7 +6,7 @@ with open("README.md", "r", encoding="utf-8") as fh:
 
 setup(
     name="cosyvoice",
-    version="0.1.0",
+    version="0.2.0",
     author="Alibaba Inc.",
     author_email="",
     description="CosyVoice: A speech synthesis model",
@@ -60,9 +60,9 @@ setup(
         "ffmpeg-python",
         # "ttsfrd",
         "gradio",
-        # "WeTextProcessing", # pynini is a problem
+        "wetext",  # text normalisation; WeTextProcessing needs pynini, which is Linux only
         "matcha-tts @ git+https://github.com/rsxdalv/Matcha-TTS@better-matcha",
-        "transformers",
+        "transformers>=4.51.3,<4.52",  # the version upstream tests
     ],
     extras_require={
         "dev": [
@@ -87,6 +87,6 @@ setup(
     },
     include_package_data=True,
     package_data={
-        "cosyvoice": ["**/*.yaml", "**/*.json"],
+        "cosyvoice": ["**/*.yaml", "**/*.json", "**/*.tiktoken", "**/*.npz"],
     },
 )
